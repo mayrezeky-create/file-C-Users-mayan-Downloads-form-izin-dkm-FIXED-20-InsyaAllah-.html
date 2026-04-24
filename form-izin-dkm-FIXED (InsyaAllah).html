@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Form Izin — PT. Digital Kreasi Maju</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: #f0f4f8;
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 2rem 1rem 4rem;
+}
+.card {
+  background: #fff;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 520px;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.09);
+  overflow: hidden;
+}
+.card-head {
+  background: #1a4731;
+  padding: 1.75rem 2rem 1.5rem;
+  color: #fff;
+}
+.logo-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 1rem;
+}
+.logo-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.75);
+  letter-spacing: 0.3px;
+}
+.card-head h1 { font-size: 1.35rem; font-weight: 600; margin-bottom: 4px; }
+.card-head p  { font-size: 13px; color: rgba(255,255,255,0.6); }
+.tabs {
+  display: flex;
+  border-bottom: 1px solid #e8edf2;
+  background: #f8fafc;
+}
+.tab {
+  flex: 1;
+  padding: 13px 8px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 500;
+  color: #8896a5;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  font-family: 'Inter', sans-serif;
+  border-bottom: 2px solid transparent;
+  transition: all 0.18s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+.tab .tab-icon { font-size: 17px; }
+.tab:hover { color: #1a4731; background: #f0f5f2; }
+.tab.active { color: #1a4731; border-bottom-color: #1a4731; font-weight: 600; background: #fff; }
+.form-body { padding: 1.75rem 2rem; }
+.field { margin-bottom: 1.1rem; }
+label { display: block; font-size: 13px; font-weight: 500; color: #374151; margin-bottom: 5px; }
+label .req { color: #dc2626; }
+input, select, textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid #d1d8e0;
+  border-radius: 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: #111827;
+  background: #fff;
+  outline: none;
+  transition: border-color 0.15s;
+  appearance: none;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: #1a4731;
+  box-shadow: 0 0 0 3px rgba(26,71,49,0.08);
+}
+input::placeholder, textarea::placeholder { color: #bcc4ce; }
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238896a5' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 11px center;
+  padding-right: 36px;
+  cursor: pointer;
+}
+textarea { resize: vertical; min-height: 88px; line-height: 1.6; }
+.row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.divider {
+  font-size: 11px; font-weight: 600; color: #8896a5;
+  text-transform: uppercase; letter-spacing: 0.8px;
+  margin: 1.4rem 0 1rem;
+  display: flex; align-items: center; gap: 8px;
+}
+.divider::after { content: ''; flex: 1; height: 1px; background: #e8edf2; }
+.hidden { display: none !important; }
+.form-foot { padding: 1.25rem 2rem 1.75rem; border-top: 1px solid #f0f4f8; }
+.btn-submit {
+  width: 100%;
+  padding: 12px;
+  background: #1a4731;
+  color: #fff;
+  border: none;
+  border-radius: 9px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.btn-submit:hover { background: #143825; }
+.btn-submit:active { transform: scale(0.99); }
+.btn-submit:disabled { opacity: 0.55; cursor: not-allowed; }
+.spinner {
+  width: 15px; height: 15px;
+  border: 2px solid rgba(255,255,255,0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+.success-box { display: none; text-align: center; padding: 2.5rem 2rem; }
+.success-icon {
+  width: 56px; height: 56px;
+  background: #ecfdf5;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px;
+  margin: 0 auto 1rem;
+}
+.success-box h2 { font-size: 17px; font-weight: 600; color: #111827; margin-bottom: 6px; }
+.success-box p  { font-size: 13px; color: #6b7280; margin-bottom: 1.25rem; }
+.btn-again {
+  padding: 9px 22px;
+  background: #f0f5f2;
+  color: #1a4731;
+  border: 1.5px solid #c6ddd2;
+  border-radius: 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px; font-weight: 600;
+  cursor: pointer; transition: all 0.15s;
+}
+.btn-again:hover { background: #dceee5; }
+.sheet-note {
+  text-align: center; font-size: 11.5px; color: #8896a5;
+  margin-top: 10px;
+  display: flex; align-items: center; justify-content: center; gap: 5px;
+}
+.dot-live {
+  width: 6px; height: 6px;
+  background: #22c55e;
+  border-radius: 50%;
+  animation: blink 2s ease infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.35} }
+@media (max-width: 420px) {
+  .row-2 { grid-template-columns: 1fr; }
+  .form-body, .form-foot { padding-left: 1.25rem; padding-right: 1.25rem; }
+  .card-head { padding-left: 1.25rem; padding-right: 1.25rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+
+  <div class="card-head">
+    <div class="logo-row">
+      <span class="logo-name">PT. Digital Kreasi Maju</span>
+    </div>
+    <h1>Form Pengajuan Izin</h1>
+    <p>Izin · Cuti · WFH PT. Digital Kreasi Maju (Paperless Hospital)</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-type="Izin" onclick="setTab(this)">
+      <span class="tab-icon">📋</span> Izin
+    </button>
+    <button class="tab" data-type="Cuti" onclick="setTab(this)">
+      <span class="tab-icon">🏖️</span> Cuti
+    </button>
+    <button class="tab" data-type="WFH" onclick="setTab(this)">
+      <span class="tab-icon">🏠</span> WFH
+    </button>
+  </div>
+
+  <form id="form" onsubmit="submitForm(event)">
+    <input type="hidden" id="tipe" value="Izin">
+
+    <div class="form-body">
+
+      <div class="divider">Data Karyawan</div>
+
+      <div class="row-2">
+        <div class="field">
+          <label>NIK <span class="req">*</span></label>
+          <input type="text" id="nik" placeholder="DKM-0001" required>
+        </div>
+        <div class="field">
+          <label>Nama Lengkap <span class="req">*</span></label>
+          <input type="text" id="nama" placeholder="Nama karyawan" required>
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label>Jabatan <span class="req">*</span></label>
+          <select id="jabatan" required>
+            <option value="" disabled selected>Pilih jabatan</option>
+            <option>Staff</option>
+            <option>Leader</option>
+            <option>Intern</option>
+            <option>Lainnya</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Divisi <span class="req">*</span></label>
+          <select id="divisi" required>
+            <option value="" disabled selected>Pilih divisi</option>
+            <option>Junior Developer</option>
+            <option>Developer</option>
+            <option>Finance</option>
+            <option>Developer AI</option>
+            <option>Digital Marketing</option>
+            <option>IT Support</option>
+            <option>CTO/COO/CFO</option>
+            <option>Lainnya</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field" id="grp-tanggal">
+        <label>Tanggal <span class="req">*</span></label>
+        <input type="date" id="tanggal" required>
+      </div>
+
+      <div class="row-2 hidden" id="grp-cuti">
+        <div class="field">
+          <label>Tanggal Mulai <span class="req">*</span></label>
+          <input type="date" id="tgl-mulai">
+        </div>
+        <div class="field">
+          <label>Tanggal Selesai <span class="req">*</span></label>
+          <input type="date" id="tgl-selesai">
+        </div>
+      </div>
+
+      <!-- Lokasi: hanya muncul untuk WFH -->
+      <div class="field hidden" id="grp-lokasi">
+        <label>Lokasi WFH <span class="req">*</span></label>
+        <input type="text" id="lokasi" placeholder="Rumah / kota WFH">
+      </div>
+
+      <!-- Jenis Cuti: hanya muncul untuk Cuti -->
+      <div class="field hidden" id="grp-jenis-cuti">
+        <label>Jenis Cuti <span class="req">*</span></label>
+        <select id="jenis-cuti">
+          <option value="" disabled selected>Pilih jenis cuti</option>
+          <option>Cuti Tahunan</option>
+          <option>Cuti Sakit</option>
+          <option>Cuti Melahirkan/Istri Melahirkan</option>
+          <option>Cuti Duka</option>
+          <option>Cuti Menikah</option>
+          <option>Cuti Khusus</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Alasan / Keterangan <span class="req">*</span></label>
+        <textarea id="alasan" placeholder="Tuliskan alasan pengajuan..." required></textarea>
+      </div>
+
+    </div>
+
+    <div class="form-foot">
+      <button type="submit" class="btn-submit" id="btn">
+        <span id="btn-text">Kirim Permohonan</span>
+      </button>
+      <div class="sheet-note">
+        <span class="dot-live"></span>
+        Tersimpan otomatis ke Google Sheets
+      </div>
+    </div>
+
+  </form>
+
+  <div class="success-box" id="success">
+    <div class="success-icon">✅</div>
+    <h2>Permohonan Terkirim!</h2>
+    <p>Data Anda sudah masuk ke spreadsheet dan menunggu persetujuan atasan.</p>
+    <button class="btn-again" onclick="resetForm()">Ajukan Lagi</button>
+  </div>
+
+</div>
+
+<script>
+// ══════════════════════════════════════════
+// GANTI URL INI DENGAN URL WEB APP KAMU
+// ══════════════════════════════════════════
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwMlmCcR0eU5qe7mQnE9HAuIm9NgXTD7HWgJBxvOW5ol775XZ-5POEQ7R-TyI4qiAyc/exec';
+
+let currentType = 'Izin';
+
+function setTab(el) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  currentType = el.dataset.type;
+  document.getElementById('tipe').value = currentType;
+
+  const isIzin = currentType === 'Izin';
+  const isCuti = currentType === 'Cuti';
+  const isWFH  = currentType === 'WFH';
+
+  // Tanggal tunggal : Izin & WFH
+  show('grp-tanggal',   isIzin || isWFH);
+  // Rentang tanggal : Cuti saja
+  show('grp-cuti',       isCuti);
+  // Lokasi          : WFH saja (tidak tampil di Izin & Cuti)
+  show('grp-lokasi',     isWFH);
+  // Jenis Cuti      : Cuti saja (tidak tampil di Izin & WFH)
+  show('grp-jenis-cuti', isCuti);
+
+  document.getElementById('tanggal').required     = isIzin || isWFH;
+  document.getElementById('tgl-mulai').required   = isCuti;
+  document.getElementById('tgl-selesai').required = isCuti;
+  document.getElementById('lokasi').required      = isWFH;
+  document.getElementById('jenis-cuti').required  = isCuti;
+}
+
+function show(id, visible) {
+  document.getElementById(id).classList.toggle('hidden', !visible);
+}
+
+async function submitForm(e) {
+  e.preventDefault();
+  if (!e.target.checkValidity()) { e.target.reportValidity(); return; }
+
+  const btn = document.getElementById('btn');
+  const txt = document.getElementById('btn-text');
+  btn.disabled = true;
+  txt.innerHTML = '<div class="spinner"></div> Mengirim...';
+
+  const isCuti = currentType === 'Cuti';
+
+  const payload = {
+    timestamp : new Date().toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' }),
+    tipe      : currentType,
+    nik       : document.getElementById('nik').value,
+    nama      : document.getElementById('nama').value,
+    jabatan   : document.getElementById('jabatan').value,
+    divisi    : document.getElementById('divisi').value,
+    tanggal   : isCuti
+                  ? document.getElementById('tgl-mulai').value + ' s/d ' + document.getElementById('tgl-selesai').value
+                  : document.getElementById('tanggal').value,
+    jenisCuti : isCuti ? document.getElementById('jenis-cuti').value : '-',
+    lokasi    : currentType === 'WFH' ? document.getElementById('lokasi').value : '-',
+    alasan    : document.getElementById('alasan').value,
+    status    : 'Menunggu Persetujuan',
+  };
+
+  // ✅ LANGSUNG KIRIM KE APPS SCRIPT — tidak ada mode demo
+  try {
+    await fetch(SCRIPT_URL, {
+      method : 'POST',
+      mode   : 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body   : JSON.stringify(payload),
+    });
+    document.getElementById('form').style.display    = 'none';
+    document.getElementById('success').style.display = 'block';
+  } catch (err) {
+    alert('Gagal mengirim. Periksa koneksi internet Anda.');
+    btn.disabled = false;
+    txt.textContent = 'Kirim Permohonan';
+  }
+}
+
+function resetForm() {
+  document.getElementById('form').reset();
+  document.getElementById('form').style.display    = 'block';
+  document.getElementById('success').style.display = 'none';
+  document.querySelectorAll('.tab')[0].click();
+  document.getElementById('btn').disabled = false;
+  document.getElementById('btn-text').textContent = 'Kirim Permohonan';
+}
+
+const today = new Date().toISOString().split('T')[0];
+['tanggal','tgl-mulai','tgl-selesai'].forEach(id => document.getElementById(id).min = today);
+</script>
+</body>
+</html>
